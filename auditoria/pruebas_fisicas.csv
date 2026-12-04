@@ -1,0 +1,12 @@
+prueba,modelo,esperado,obtenido,pasa
+"1. Sin lluvia, ET ni almacenamiento inicial",M1,q = 0 y S = 0 todos los dias,"max q = 0, max S = 0",True
+"1. Sin lluvia, ET ni almacenamiento inicial",M2,q = 0 y SM = U = L = 0,"max q = 0, max(SM+U+L) = 0",True
+"2. Sin lluvia, almacenamiento inicial, ET nula",M1,suma q = S0 - S_final,suma q = 49.999839; S0 - S_final = 49.999839,True
+"2. Sin lluvia, almacenamiento inicial, ET nula",M2,suma q = S_total inicial - S_total final; puede haber transferencias internas,suma q = 55.421130; dS total = 55.421130; percolacion U->L = 11.18 mm,True
+3. ETp mucho mayor que el agua disponible,M1,S >= 0 y E <= S_anterior + P,min S = 1.97e-10; max(E - agua disponible) = -2.19e-10,True
+3. ETp mucho mayor que el agua disponible,M2,"SM, U, L >= 0","min SM = 8.76e-06, min U = 0, min L = 0.837",True
+4. Pulso de 40 mm sobre suelo seco (SM/FC = 20 %) y humedo (90 %),M2,"recarga R + excedente X mayores con suelo humedo, porque R = P (SM/FC)^beta","R+X seco = 1.60 mm; humedo = 32.40 mm; pico q seco = 0.03, humedo = 6.12",True
+5. PERC = 0,M2,D = 0 todos los dias; L solo disminuye (descarga su almacenamiento inicial),suma D = 0; L inicial 30 -> final 2.66; L nunca sube: True,True
+6. Cuatro unidades identicas (M4) frente a M2,M4/M2,q agregado = q de M2,max |diferencia| = 8.88e-16 mm/dia,True
+"7. Balance independiente por compartimento, 3 anos aleatorios",M1,|residual diario| <= 1e-09 mm,max |residual| = 3.55e-14 mm,True
+"7. Balance independiente por compartimento, 3 anos aleatorios",M2,"|residual diario| <= 1e-09 mm en SM, U, L y total",SM (suelo): 4.0e-14; U (rapido): 3.6e-15; L (lento): 1.3e-14; total: 7.4e-14,True

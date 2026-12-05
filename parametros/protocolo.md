@@ -26,3 +26,7 @@ Evolución diferencial de SciPy, semilla 42 (se reportan todas las semillas corr
 ## Distribuciones de probabilidad (decisión de la autora)
 
 Además de las firmas de la sección 6.1, se ajustan distribuciones de probabilidad a los caudales máximos diarios anuales y a los mínimos anuales, observados y simulados, y se elige la mejor con criterios documentados.
+
+## Lluvia por unidad para M4a y M4b (decisión de la autora, 4 de diciembre de 2026)
+
+PISCOp en malla solo cubre 1981–2016, así que no alcanza para el bloque B. Se usa **CHIRPS v2.0 diario (0.05°)**, recortado a la cuenca y **ajustado mes a mes** para que el promedio de la cuenca coincida con la lluvia PISCOp de CAMELS-PE que usan M1 y M2. Así M2 y M4a reciben la misma lluvia total y la comparación aísla solo el efecto de su distribución espacial (guía 3.4: "IMERG u otro producto en malla, contrastado o corregido con la lluvia local"). Unidades: 4 bandas de altura (decisión de la autora).

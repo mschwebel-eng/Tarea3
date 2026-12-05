@@ -1,0 +1,2 @@
+V2_M2_chicama_iguales: {'FC': 249.2944, 'beta': 1.9909, 'LP': 0.9996, 'PERC': 2.6745, 'k1': 0.05, 'k2': 0.0314}
+   NSE calibracion (B) = 0.474; NSE val (A) = 0.578, KGE val = 0.457; 5200 evaluaciones, 417 s, exito=True

@@ -1,0 +1,42 @@
+{
+  "id": "V1_M1_guia_quiebre2005",
+  "modelo": "M1",
+  "rangos": "guia",
+  "bloques": "quiebre2005",
+  "calibracion": "A",
+  "validacion": "B",
+  "funcion_objetivo": "NSE",
+  "semilla": 42,
+  "parametros": {
+    "Sc": 19.311906315767942,
+    "k": 0.06370982660148139
+  },
+  "objetivo_optimo": 0.5606064106566885,
+  "evaluaciones": 630,
+  "iteraciones": 20,
+  "exito": true,
+  "mensaje": "Optimization terminated successfully.",
+  "segundos": 14.5,
+  "metricas": {
+    "A": {
+      "NSE": 0.5606064106566885,
+      "KGE": 0.4153406781734471,
+      "r": 0.8095619610281313,
+      "alfa": 0.521836226282137,
+      "beta_KGE": 0.7226567444210584,
+      "NSE_log": -0.0541164910060461,
+      "PBIAS_%": -27.73432555789415,
+      "MAE_mm_d": 0.8447832275484061
+    },
+    "B": {
+      "NSE": 0.17939616116700796,
+      "KGE": 0.5459815332754985,
+      "r": 0.554517478917434,
+      "alfa": 0.9124157590439275,
+      "beta_KGE": 0.9973368678333429,
+      "NSE_log": -0.5755101854807771,
+      "PBIAS_%": -0.2663132166657414,
+      "MAE_mm_d": 0.7472750939848684
+    }
+  }
+}

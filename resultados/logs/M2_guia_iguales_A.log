@@ -1,0 +1,2 @@
+V1_M2_guia_iguales: {'FC': 210.2861, 'beta': 1.7141, 'LP': 0.9999, 'PERC': 4.0767, 'k1': 0.0921, 'k2': 0.0465}
+   NSE calibracion (A) = 0.607; NSE val (B) = 0.387, KGE val = 0.575; 4154 evaluaciones, 359 s, exito=True

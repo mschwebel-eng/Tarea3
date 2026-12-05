@@ -1,0 +1,42 @@
+{
+  "id": "V1_M1_chicama_quiebre2005",
+  "modelo": "M1",
+  "rangos": "chicama",
+  "bloques": "quiebre2005",
+  "calibracion": "A",
+  "validacion": "B",
+  "funcion_objetivo": "NSE",
+  "semilla": 42,
+  "parametros": {
+    "Sc": 50.003042367792034,
+    "k": 0.057747946286241095
+  },
+  "objetivo_optimo": 0.5551239160788395,
+  "evaluaciones": 780,
+  "iteraciones": 25,
+  "exito": true,
+  "mensaje": "Optimization terminated successfully.",
+  "segundos": 17.7,
+  "metricas": {
+    "A": {
+      "NSE": 0.5551239160788395,
+      "KGE": 0.4560864351488344,
+      "r": 0.8020888206664724,
+      "alfa": 0.5092555431460777,
+      "beta_KGE": 0.8741309839910388,
+      "NSE_log": 0.2547402163544359,
+      "PBIAS_%": -12.58690160089612,
+      "MAE_mm_d": 0.8837933191262171
+    },
+    "B": {
+      "NSE": 0.16680414817663636,
+      "KGE": 0.47604611800976837,
+      "r": 0.5596867234903105,
+      "alfa": 0.9103362650378952,
+      "beta_KGE": 1.2694667022371793,
+      "NSE_log": -0.20297314229098085,
+      "PBIAS_%": 26.94667022371791,
+      "MAE_mm_d": 0.7946885493822037
+    }
+  }
+}

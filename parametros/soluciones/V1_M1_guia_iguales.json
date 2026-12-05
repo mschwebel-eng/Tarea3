@@ -1,0 +1,42 @@
+{
+  "id": "V1_M1_guia_iguales",
+  "modelo": "M1",
+  "rangos": "guia",
+  "bloques": "iguales",
+  "calibracion": "A",
+  "validacion": "B",
+  "funcion_objetivo": "NSE",
+  "semilla": 42,
+  "parametros": {
+    "Sc": 20.209021261864564,
+    "k": 0.04699856847726591
+  },
+  "objetivo_optimo": 0.5493141104185448,
+  "evaluaciones": 630,
+  "iteraciones": 20,
+  "exito": true,
+  "mensaje": "Optimization terminated successfully.",
+  "segundos": 14.8,
+  "metricas": {
+    "A": {
+      "NSE": 0.5493141104185448,
+      "KGE": 0.47273533314567906,
+      "r": 0.7725675794106752,
+      "alfa": 0.5718086910004369,
+      "beta_KGE": 0.7927930361326647,
+      "NSE_log": -0.15125386565361376,
+      "PBIAS_%": -20.72069638673353,
+      "MAE_mm_d": 0.6810712784923982
+    },
+    "B": {
+      "NSE": 0.29339230093641777,
+      "KGE": 0.49685401417836206,
+      "r": 0.5748208643767226,
+      "alfa": 0.7572093303152195,
+      "beta_KGE": 0.8841066162669914,
+      "NSE_log": -0.6757108129634612,
+      "PBIAS_%": -11.58933837330085,
+      "MAE_mm_d": 0.7128581122234128
+    }
+  }
+}

@@ -1,0 +1,2 @@
+V2_M2_chicama_quiebre2005: {'FC': 271.0212, 'beta': 1.9585, 'LP': 0.9995, 'PERC': 2.4626, 'k1': 0.05, 'k2': 0.0326}
+   NSE calibracion (B) = 0.529; NSE val (A) = 0.551, KGE val = 0.364; 6005 evaluaciones, 456 s, exito=True

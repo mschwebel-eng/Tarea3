@@ -1,0 +1,17 @@
+version,modelo,parametro,minimo,maximo,unidad,justificacion
+guia,M1,Sc,10,1000,mm,Rango inicial sugerido por la guia (seccion 3.1)
+guia,M1,k,0.001,0.99,1/dia,Rango inicial sugerido por la guia (seccion 3.1)
+guia,M2,FC,20,800,mm,Rango orientativo de la guia (seccion 3.2)
+guia,M2,beta,0.5,6,-,Rango orientativo de la guia (seccion 3.2)
+guia,M2,LP,0.1,1,-,Rango orientativo de la guia (seccion 3.2)
+guia,M2,PERC,0,10,mm/dia,Rango orientativo de la guia (seccion 3.2)
+guia,M2,k1,0.01,0.99,1/dia,Rango orientativo de la guia (seccion 3.2)
+guia,M2,k2,0.001,0.3,1/dia,Rango orientativo de la guia; se impone k2 < k1
+chicama,M1,Sc,50,600,mm,"Suelos andinos poco profundos: raices de 0.5-1.5 m y agua disponible de 0.08-0.15 m3/m3 dan 40-225 mm; se amplia por el caracter conceptual"
+chicama,M1,k,0.005,0.3,1/dia,"Tiempos de vaciado tau = -1/ln(1-k) de 3 a 200 dias; recesiones observadas de 14 a 28 dias"
+chicama,M2,FC,50,500,mm,"FC = lambda x AWC con AWC 40-225 mm (raices 0.5-1.5 m, 0.08-0.15 m3/m3) y lambda 1-2.2; se confirmara con SoilGrids (actividad 1 de 6.0A)"
+chicama,M2,beta,1,5,-,"Respuesta con umbral: el coeficiente de escorrentia pasa de casi cero en la epoca seca a alto en marzo; beta < 1 daria recarga casi lineal, poco realista aqui"
+chicama,M2,LP,0.3,1,-,"En la Tarea 2 la fraccion evaporativa cae por debajo de un umbral de humedad del suelo: la ET real se limita antes de vaciar el suelo"
+chicama,M2,PERC,0,5,mm/dia,"Caudal de estiaje bajo (agosto 0.17 mm/dia; minimo anual 0.06 mm/dia): no hace falta una percolacion mayor de unos mm/dia"
+chicama,M2,k1,0.05,0.8,1/dia,"Respuesta rapida de 0.6 a 20 dias; recesion de crecidas observada con k = 0.02-0.17 (mediana 0.07) mientras aun llueve"
+chicama,M2,k2,0.005,0.1,1/dia,"Recesion de estiaje observada: k = 0.011-0.091 (p10-p90), mediana 0.035 (tau = 28 dias); se impone k2 < k1"

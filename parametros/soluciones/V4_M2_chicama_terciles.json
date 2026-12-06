@@ -1,0 +1,46 @@
+{
+  "id": "V4_M2_chicama_terciles",
+  "modelo": "M2",
+  "rangos": "chicama",
+  "bloques": "terciles",
+  "calibracion": "B",
+  "validacion": "A",
+  "funcion_objetivo": "NSE",
+  "semilla": 42,
+  "parametros": {
+    "FC": 131.84337714666628,
+    "beta": 1.7771568701704124,
+    "LP": 0.8799306562466169,
+    "PERC": 4.9984526082319025,
+    "k1": 0.05006279915676004,
+    "k2": 0.02986099075631509
+  },
+  "objetivo_optimo": 0.7231489654324343,
+  "evaluaciones": 6745,
+  "iteraciones": 74,
+  "exito": true,
+  "mensaje": "Optimization terminated successfully.",
+  "segundos": 308.6,
+  "metricas": {
+    "A": {
+      "NSE": 0.4980225444408378,
+      "KGE": 0.5732526114561768,
+      "r": 0.705909441558388,
+      "alfa": 0.6911353002588403,
+      "beta_KGE": 1.0150557071662816,
+      "NSE_log": 0.7281403032766792,
+      "PBIAS_%": 1.5055707166281502,
+      "MAE_mm_d": 0.5892893223739245
+    },
+    "B": {
+      "NSE": 0.7231489654324343,
+      "KGE": 0.7937649986979034,
+      "r": 0.8505661618185785,
+      "alfa": 0.8592530745546327,
+      "beta_KGE": 0.9801831701293889,
+      "NSE_log": 0.8102704386449482,
+      "PBIAS_%": -1.9816829870611181,
+      "MAE_mm_d": 0.20369444836577486
+    }
+  }
+}

@@ -2,7 +2,8 @@
 02_calibrar.py - Corre una calibracion y su validacion, y guarda parametros, metricas y series completas.
 
 Uso: python codigo/02_calibrar.py MODELO RANGOS BLOQUES CAL [FUNCION]
-  MODELO: M1 o M2 · RANGOS: guia o chicama · BLOQUES: iguales o quiebre2005 · CAL: A (V1) o B (V2) · FUNCION: NSE (defecto) o KGE
+  MODELO: M1 o M2 · RANGOS: guia o chicama · BLOQUES: iguales, quiebre2005 o terciles · CAL: A (V1) o B (V2) · FUNCION: NSE (defecto) o KGE
+  Con BLOQUES=terciles: A = anos humedos, B = anos secos; CAL=A es V3 y CAL=B es V4 (tercil medio fuera de las metricas).
 Ejemplo: python codigo/02_calibrar.py M2 chicama iguales A
 Salidas: parametros/soluciones/<id>.json, resultados/series/<id>.csv.gz
 """
@@ -14,7 +15,7 @@ import calibracion as C
 
 modelo, rangos, bloques, cal = sys.argv[1:5]
 funcion = sys.argv[5] if len(sys.argv) > 5 else "NSE"
-exp = {"A": "V1", "B": "V2"}[cal]
+exp = ({"A": "V3", "B": "V4"} if bloques == "terciles" else {"A": "V1", "B": "V2"})[cal]   # terciles: A humedos, B secos
 id_exp = f"{exp}_{modelo}_{rangos}_{bloques}" + ("" if funcion == "NSE" else f"_{funcion}")
 F, m, res, seg = C.calibrar(modelo, rangos, bloques, cal=cal, funcion=funcion, semilla=42)
 df, met = C.evaluar(modelo, F, m, res.x)

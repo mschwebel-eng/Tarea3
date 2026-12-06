@@ -30,12 +30,27 @@ def cargar_forzamientos():
     return F.loc[INICIO_DATOS:]
 
 
+def clasificar_anos():
+    """V3/V4 (guia 5.1): terciles de la precipitacion anual de los anos con >= 90 % de dias con caudal
+    (resultados/balance_anual.csv, escrito por 01_datos_balance.py). Devuelve (dict ano -> clase, limites)."""
+    an = pd.read_csv(RAIZ / "resultados/balance_anual.csv")
+    t1, t2 = np.quantile(an.P, [1 / 3, 2 / 3], method="weibull")   # mismo criterio que statistics.quantiles (n+1)
+    clase = {int(a): ("seco" if p <= t1 else "humedo" if p >= t2 else "medio") for a, p in zip(an.fecha, an.P)}
+    return clase, (float(t1), float(t2))
+
+
 def mascaras(F, bloques):
-    """Devuelve dict de mascaras booleanas: calentamiento, A, B (estas dos solo con caudal observado valido)."""
+    """Devuelve dict de mascaras booleanas: calentamiento, A, B (estas dos solo con caudal observado valido).
+    Con bloques='terciles', A = anos humedos y B = anos secos; el tercil medio se simula pero no entra en ninguna mascara."""
     valido = F.q_obs.notna().values
     idx = F.index
     m = {"calentamiento": (idx <= FIN_CALENTAMIENTO)}
-    for b, (ini, fin) in BLOQUES[bloques].items():
+    if bloques == "terciles":
+        clase, _ = clasificar_anos()
+        c = np.array([clase.get(a, "sin_clase") for a in idx.year])
+        m["A"] = (c == "humedo") & valido & ~m["calentamiento"]
+        m["B"] = (c == "seco") & valido & ~m["calentamiento"]
+    for b, (ini, fin) in BLOQUES.get(bloques, {}).items():
         m[b] = (idx >= ini) & (idx <= fin) & valido
     assert not (m["calentamiento"] & m["A"]).any() and not (m["calentamiento"] & m["B"]).any() and not (m["A"] & m["B"]).any(), \
         "las mascaras se superponen"

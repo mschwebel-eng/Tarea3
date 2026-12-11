@@ -30,3 +30,11 @@ Además de las firmas de la sección 6.1, se ajustan distribuciones de probabili
 ## Lluvia por unidad para M4a y M4b (decisión de la autora, 4 de diciembre de 2026)
 
 PISCOp en malla solo cubre 1981–2016, así que no alcanza para el bloque B. Se usa **CHIRPS v2.0 diario (0.05°)**, recortado a la cuenca y **ajustado mes a mes** para que el promedio de la cuenca coincida con la lluvia PISCOp de CAMELS-PE que usan M1 y M2. Así M2 y M4a reciben la misma lluvia total y la comparación aísla solo el efecto de su distribución espacial (guía 3.4: "IMERG u otro producto en malla, contrastado o corregido con la lluvia local"). Unidades: 4 bandas de altura (decisión de la autora).
+
+## M4a y M4b (10 de diciembre de 2026, antes de calibrarlos)
+
+* 4 bandas de altura: 678–1500, 1500–2500, 2500–3500 y 3500–4317 m (`parametros/unidades_m4.csv`).
+* Lluvia por banda: CHIRPS solo da el reparto espacial mensual; P_b(día) = P_PISCOp(día) · r_b(mes). El promedio ponderado por área es exactamente la lluvia de M2, así la comparación M2–M4a aísla la distribución espacial.
+* ETp por banda: ETo de la Tarea 2 repartida con el factor de temperatura de Hargreaves (T + 17,8) y un gradiente de 6,5 K/km, renormalizada para conservar la ETo de la cuenca.
+* AWC: SoilGrids 2.0, θ(33 kPa) − θ(1500 kPa), 0–100 cm (profundidad radicular propuesta; también se reportan 0–60 y 0–200 cm).
+* M4b: FC_i = λ·AWC_i; λ entre 0,39 y 3,10 (mismo rango de FC que M2). β, LP, PERC, k₁, k₂ comunes a las bandas.

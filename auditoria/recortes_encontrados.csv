@@ -1,0 +1,6 @@
+linea,codigo
+21,"E = min(W, ETp * min(1.0, W / Sc))          # ET real: la demanda, reducida si hay poca agua (W < Sc), nunca mas que W"
+45,"X = max(0.0, W - FC)                        # excedente por saturacion: lo que no cabe en el suelo (ecuacion del modelo, no un recorte)"
+46,"W = min(W, FC)                              # el suelo queda, como mucho, lleno"
+47,"E = min(W, ETp * min(1.0, W / (LP * FC)))   # ET real: demanda completa si W >= LP*FC; reducida si el suelo esta mas seco"
+51,"D = min(PERC, U_ast)                        # percolacion hacia el deposito lento, limitada por PERC y por el agua que hay"

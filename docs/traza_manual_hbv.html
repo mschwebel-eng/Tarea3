@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traza manual de HBV</title>
+<meta name="claude:search" content="Guía paso a paso para seguir a mano dos días del modelo hidrológico HBV simplificado (M2): orden de las ecuaciones, un ejemplo resuelto con números inventados, la hoja de trabajo con los datos reales de dos días y cómo comparar con el código. Parecido a una hoja de ejercicios de hidrología.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: calm worksheet, like a hydrology exercise sheet handed out in class.
+   IDEA: a lab notebook page: equations in order, a solved example, then the blank sheet to fill.
+   PICTURE: the three-bucket diagram with each step number placed on the flow it computes.
+   COLOUR and TYPE: white paper, ink, river blue for water, soil brown for the sponge; Plex Condensed titles, Plex Sans text, Plex Mono numbers.
+   LAYOUT: one column up to 860px; step cards in order; tables scroll on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfcfc,#0f171c);--paper:light-dark(#ffffff,#16222a);--ink:light-dark(#17242c,#e3ebef);--mut:light-dark(#5a6b75,#95a7b1);
+ --line:light-dark(#d5dee2,#2a3a44);--river:light-dark(#1d6680,#6fb7d3);--rsoft:light-dark(#e3eff4,#16323e);
+ --soil:light-dark(#8a5a2b,#d9a46b);--ssoft:light-dark(#f5ece2,#33261a);--ok:light-dark(#2f7d62,#72c9a5);--oksoft:light-dark(#e2f1ea,#163329);
+ --warn:light-dark(#9c3b2f,#ee8e80);--wsoft:light-dark(#f7e6e2,#3a1f1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(24px,4vw,48px) max(16px,4vw) 64px}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:.2em 0 .4em}
+h2{font-size:28px;margin:2.2em 0 .5em}
+h3{font-size:20px;margin:1.4em 0 .3em}
+p,li{max-width:68ch}
+.lead{font-size:18px;color:var(--mut)}
+.mono,code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+.scroll{overflow-x:auto;display:flex;gap:6px;flex-wrap:nowrap;margin:1em 0;padding-bottom:4px}
+.scroll a{flex:none;font-size:14px;color:var(--river);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.scroll a:focus-visible,.scroll a:hover{border-color:var(--river)}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin:1.2em 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg text{font-family:"IBM Plex Sans",sans-serif}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--river);color:var(--paper);display:grid;place-items:center;font:600 16px "IBM Plex Mono",monospace}
+.step.s .n{background:var(--soil)}
+.step h3{margin:.2em 0}
+.eq{font-family:"IBM Plex Mono",monospace;background:var(--rsoft);border-radius:6px;padding:8px 12px;display:inline-block;margin:.3em 0;font-size:15px;overflow-x:auto;max-width:100%}
+.note{background:var(--ssoft);border-radius:8px;padding:12px 16px;margin:1em 0}
+.warn{background:var(--wsoft);border-radius:8px;padding:12px 16px;margin:1em 0}
+.good{background:var(--oksoft);border-radius:8px;padding:12px 16px;margin:1em 0}
+.tbl{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px;background:var(--bg)}
+td.r{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+td.blank{min-width:7em;border-left:1px dashed var(--line)}
+tr:last-child td{border-bottom:0}
+pre{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+.copy{font:600 14px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--river);background:var(--paper);color:var(--river);cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+ol.check li{margin:.3em 0}
+@media(max-width:600px){table{font-size:13px}.step{grid-template-columns:36px minmax(0,1fr)}}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2;padding-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="mono" style="color:var(--mut);margin:0">Tarea 3 · Guía 3A.5 · M2 (HBV simplificado) · Chicama</p>
+<h1>Traza manual de HBV</h1>
+<p class="lead">La guía pide seguir a mano dos días seguidos de M2, uno lluvioso y uno seco, con cada estado y cada transferencia, y luego comparar con el código. Aquí está el orden de las cuentas, un ejemplo resuelto con números inventados y la hoja con tus dos días reales para que la llenes tú.</p>
+
+<nav class="scroll" aria-label="Secciones">
+<a href="#por-que">Para qué sirve</a><a href="#material">Qué necesitas</a><a href="#pasos">Los 11 pasos</a><a href="#ejemplo">Ejemplo resuelto</a><a href="#tus-dias">Tus dos días</a><a href="#verificar">Comparar con el código</a><a href="#errores">Errores comunes</a><a href="#informe">Qué poner en el informe</a>
+</nav>
+
+<figure class="fig">
+<svg viewBox="0 0 720 360" role="img" aria-label="Los tres baldes de M2 con el número de cada paso sobre el flujo que calcula">
+ <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut)"/></marker></defs>
+ <text x="150" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">P (lluvia)</text>
+ <line x1="150" y1="32" x2="150" y2="66" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/>
+ <rect x="60" y="70" width="180" height="96" rx="8" fill="var(--ssoft)" stroke="var(--soil)" stroke-width="2"/>
+ <text x="150" y="104" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Suelo SM</text>
+ <text x="150" y="124" text-anchor="middle" font-size="13" fill="var(--mut)">esponja de tamaño FC</text>
+ <text x="150" y="146" text-anchor="middle" font-size="13" fill="var(--soil)">pasos 1–5</text>
+ <path d="M240 96 C300 70 330 50 360 40" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+ <text x="370" y="44" font-size="14" fill="var(--ink)">E, ET real (paso 4)</text>
+ <line x1="210" y1="168" x2="262" y2="206" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/>
+ <text x="272" y="190" font-size="13" fill="var(--ink)">R + X (pasos 1 y 3)</text>
+ <rect x="210" y="210" width="170" height="62" rx="8" fill="var(--rsoft)" stroke="var(--river)" stroke-width="2"/>
+ <text x="295" y="236" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Balde rápido U</text>
+ <text x="295" y="256" text-anchor="middle" font-size="13" fill="var(--river)">pasos 6–8</text>
+ <line x1="382" y1="241" x2="520" y2="241" stroke="var(--river)" stroke-width="2.5" marker-end="url(#a)"/>
+ <text x="450" y="232" text-anchor="middle" font-size="13" fill="var(--ink)">qr (paso 8)</text>
+ <line x1="295" y1="274" x2="295" y2="292" stroke="var(--mut)" stroke-width="2" marker-end="url(#a)"/>
+ <text x="306" y="288" font-size="13" fill="var(--ink)">D (paso 7)</text>
+ <rect x="210" y="294" width="170" height="58" rx="8" fill="var(--rsoft)" stroke="var(--river)" stroke-width="2"/>
+ <text x="295" y="318" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Balde lento L</text>
+ <text x="295" y="338" text-anchor="middle" font-size="13" fill="var(--river)">pasos 9–10</text>
+ <line x1="382" y1="322" x2="520" y2="258" stroke="var(--river)" stroke-width="2.5" marker-end="url(#a)"/>
+ <text x="440" y="306" font-size="13" fill="var(--ink)">qb (paso 10)</text>
+ <rect x="524" y="216" width="170" height="56" rx="28" fill="var(--river)"/>
+ <text x="609" y="240" text-anchor="middle" font-size="15" font-weight="600" fill="var(--paper)">Río q</text>
+ <text x="609" y="258" text-anchor="middle" font-size="13" fill="var(--paper)">q = qr + qb (paso 11)</text>
+</svg>
+<figcaption>Cada número es el paso de la lista de abajo que calcula ese flujo. El agua siempre baja: suelo, balde rápido, balde lento, río.</figcaption>
+</figure>
+
+<h2 id="por-que">Para qué sirve</h2>
+<p>Hacerlo a mano demuestra que entiendes qué hace cada línea del código. En la sustentación no hay IA y te pueden pedir explicar o cambiar una línea de <code>paso_m2</code>. Si hiciste la traza, sabes por qué cada número sale como sale.</p>
+<p>La guía (3A.5) pide: dos días consecutivos, uno lluvioso y uno seco, con cada estado y transferencia, y la comparación con el código. Vale dentro del criterio «Verificación y auditoría», que es el 20 % del informe.</p>
+
+<h2 id="material">Qué necesitas</h2>
+<ul>
+<li>Calculadora con potencias (tecla <span class="mono">x^y</span>) o el celular en modo científico.</li>
+<li>Papel, o la tabla de la sección <a href="#tus-dias">Tus dos días</a>.</li>
+<li>Trabajar con 4 decimales. Así tu resultado coincide con el código hasta el tercer decimal.</li>
+</ul>
+<p>Cada día empieza con los <strong>estados del final del día anterior</strong> (SM, U, L) y con los <strong>datos del día</strong> (P, ETp). Termina con los estados nuevos, que son el punto de partida del día siguiente.</p>
+
+<h2 id="pasos">Los 11 pasos, en orden</h2>
+<p>El orden importa: cada paso usa resultados del anterior. Es exactamente el orden de la función <code>paso_m2</code> en <code>codigo/modelos.py</code> y de las ecuaciones de la guía 3.2.</p>
+
+<div class="step s"><div class="n">1</div><div><h3>Recarga R: cuánta lluvia no se queda en el suelo</h3>
+<span class="eq">R = P · (SM / FC)^β</span>
+<p>Primero divide SM entre FC (qué tan llena está la esponja, entre 0 y 1). Eleva eso a β. Multiplica por la lluvia. Con el suelo seco, (SM/FC)^β es pequeño y casi toda la lluvia se queda en el suelo.</p></div></div>
+
+<div class="step s"><div class="n">2</div><div><h3>Agua en el suelo después de la lluvia: W</h3>
+<span class="eq">W = SM + P − R</span>
+<p>El suelo recibe la lluvia que no se fue como recarga.</p></div></div>
+
+<div class="step s"><div class="n">3</div><div><h3>Exceso X: lo que no cabe</h3>
+<span class="eq">X = max(0, W − FC)  y luego  W = min(W, FC)</span>
+<p>Si W pasa de FC, el sobrante X rebosa hacia el balde rápido y W queda igual a FC. En casi todos los días X = 0.</p></div></div>
+
+<div class="step s"><div class="n">4</div><div><h3>Evaporación real E</h3>
+<span class="eq">E = min[ W ,  ETp · min(1, W / (LP · FC)) ]</span>
+<p>Calcula primero W/(LP·FC). Si da más de 1, usa 1: el suelo está tan húmedo que evapora todo lo que pide la atmósfera. Si da menos de 1, la evaporación se reduce en esa proporción. El min con W asegura que no se evapore agua que no existe.</p>
+<p><strong>Ojo:</strong> se usa <strong>W</strong> (después de la lluvia), no SM.</p></div></div>
+
+<div class="step s"><div class="n">5</div><div><h3>Suelo al final del día: SM′</h3>
+<span class="eq">SM′ = W − E</span></div></div>
+
+<div class="step"><div class="n">6</div><div><h3>El balde rápido recibe agua: U*</h3>
+<span class="eq">U* = U + R + X</span>
+<p>U* es un valor intermedio: lo que hay en el balde rápido antes de que salga agua hoy.</p></div></div>
+
+<div class="step"><div class="n">7</div><div><h3>Percolación D: lo que baja al balde lento</h3>
+<span class="eq">D = min(PERC, U*)</span>
+<p>Baja PERC, salvo que en el balde haya menos que eso; entonces baja todo lo que hay.</p></div></div>
+
+<div class="step"><div class="n">8</div><div><h3>Caudal rápido qr y balde rápido al final: U′</h3>
+<span class="eq">qr = k₁ · (U* − D)      U′ = U* − D − qr</span>
+<p>Sale al río una fracción k₁ de lo que quedó después de la percolación.</p></div></div>
+
+<div class="step"><div class="n">9</div><div><h3>El balde lento recibe la percolación: L*</h3>
+<span class="eq">L* = L + D</span></div></div>
+
+<div class="step"><div class="n">10</div><div><h3>Caudal base qb y balde lento al final: L′</h3>
+<span class="eq">qb = k₂ · L*      L′ = L* − qb</span>
+<p>Se usa L*, que ya incluye la percolación de hoy.</p></div></div>
+
+<div class="step"><div class="n">11</div><div><h3>Caudal total y balance</h3>
+<span class="eq">q = qr + qb</span><br>
+<span class="eq">P − E − q − [(SM′ − SM) + (U′ − U) + (L′ − L)] = 0</span>
+<p>El balance es tu prueba: si no da cero (o casi, por el redondeo), hay un error en algún paso.</p></div></div>
+
+<h2 id="ejemplo">Ejemplo resuelto (números inventados)</h2>
+<p>Este ejemplo no usa tus datos: es para practicar. Hazlo tú primero y compara después.</p>
+<div class="tbl"><table>
+<thead><tr><th>Parámetros del ejemplo</th><th>Estados iniciales</th><th>Día 1 (lluvioso)</th><th>Día 2 (seco)</th></tr></thead>
+<tbody><tr><td>FC = 200 mm, β = 2, LP = 0,8, PERC = 3 mm/día, k₁ = 0,1, k₂ = 0,05</td><td>SM = 100, U = 2, L = 20 mm</td><td>P = 10 mm, ETp = 3 mm</td><td>P = 0 mm, ETp = 3,5 mm</td></tr></tbody>
+</table></div>
+
+<h3>Día 1</h3>
+<div class="tbl"><table>
+<thead><tr><th>Paso</th><th>Cuenta</th><th>Resultado (mm)</th></tr></thead>
+<tbody>
+<tr><td>1 · R</td><td class="mono">10 · (100/200)² = 10 · 0,25</td><td class="r">2,5000</td></tr>
+<tr><td>2 · W</td><td class="mono">100 + 10 − 2,5</td><td class="r">107,5000</td></tr>
+<tr><td>3 · X</td><td class="mono">max(0; 107,5 − 200)</td><td class="r">0,0000</td></tr>
+<tr><td>4 · E</td><td class="mono">107,5 / (0,8 · 200) = 0,6719 → 3 · 0,6719</td><td class="r">2,0156</td></tr>
+<tr><td>5 · SM′</td><td class="mono">107,5 − 2,0156</td><td class="r">105,4844</td></tr>
+<tr><td>6 · U*</td><td class="mono">2 + 2,5 + 0</td><td class="r">4,5000</td></tr>
+<tr><td>7 · D</td><td class="mono">min(3; 4,5)</td><td class="r">3,0000</td></tr>
+<tr><td>8 · qr, U′</td><td class="mono">0,1 · (4,5 − 3) = 0,15 ; 4,5 − 3 − 0,15</td><td class="r">0,1500 ; 1,3500</td></tr>
+<tr><td>9 · L*</td><td class="mono">20 + 3</td><td class="r">23,0000</td></tr>
+<tr><td>10 · qb, L′</td><td class="mono">0,05 · 23 = 1,15 ; 23 − 1,15</td><td class="r">1,1500 ; 21,8500</td></tr>
+<tr><td>11 · q</td><td class="mono">0,15 + 1,15</td><td class="r">1,3000</td></tr>
+<tr><td>Balance</td><td class="mono">10 − 2,0156 − 1,30 − (5,4844 − 0,65 + 1,85)</td><td class="r">0,0000 ✓</td></tr>
+</tbody></table></div>
+
+<h3>Día 2 (empieza con los estados finales del día 1)</h3>
+<div class="tbl"><table>
+<thead><tr><th>Paso</th><th>Cuenta</th><th>Resultado (mm)</th></tr></thead>
+<tbody>
+<tr><td>1 · R</td><td class="mono">0 · (…)^2</td><td class="r">0,0000</td></tr>
+<tr><td>2–3 · W, X</td><td class="mono">105,4844 + 0 − 0 ; no rebosa</td><td class="r">105,4844 ; 0</td></tr>
+<tr><td>4 · E</td><td class="mono">105,4844 / 160 = 0,6593 → 3,5 · 0,6593</td><td class="r">2,3075</td></tr>
+<tr><td>5 · SM′</td><td class="mono">105,4844 − 2,3075</td><td class="r">103,1769</td></tr>
+<tr><td>6 · U*</td><td class="mono">1,35 + 0 + 0</td><td class="r">1,3500</td></tr>
+<tr><td>7 · D</td><td class="mono">min(3; 1,35): baja todo lo que hay</td><td class="r">1,3500</td></tr>
+<tr><td>8 · qr, U′</td><td class="mono">0,1 · (1,35 − 1,35) ; 0</td><td class="r">0,0000 ; 0,0000</td></tr>
+<tr><td>9 · L*</td><td class="mono">21,85 + 1,35</td><td class="r">23,2000</td></tr>
+<tr><td>10 · qb, L′</td><td class="mono">0,05 · 23,2 = 1,16 ; 23,2 − 1,16</td><td class="r">1,1600 ; 22,0400</td></tr>
+<tr><td>11 · q</td><td class="mono">0 + 1,16</td><td class="r">1,1600</td></tr>
+<tr><td>Balance</td><td class="mono">0 − 2,3075 − 1,16 − (−2,3075 − 1,35 + 0,19)</td><td class="r">0,0000 ✓</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Lo que enseña el ejemplo.</strong> El día seco el río no se seca: sigue saliendo agua del balde lento (qb = 1,16 mm). El balde rápido se vacía entero hacia el lento porque había menos que PERC. Y el suelo pierde agua solo por evaporación. Esa es la «memoria» de la cuenca.</div>
+
+<h2 id="tus-dias">Tus dos días: 17 y 18 de marzo de 2003</h2>
+<p>Son días del bloque de calibración A, con los parámetros de M2 calibrado (V1, rangos del Chicama, NSE). El 17 llovió 12 mm. El 18 casi nada (0,4 mm). Se escogieron porque el 17 la percolación llega a su límite PERC, así ves funcionar el min.</p>
+<div class="tbl"><table>
+<thead><tr><th>Parámetros (tu calibración)</th><th>Estados al final del 16 de marzo</th><th>17 de marzo</th><th>18 de marzo</th></tr></thead>
+<tbody><tr>
+<td class="mono">FC = 211,2419 mm<br>β = 1,7581<br>LP = 1,0<br>PERC = 4,1078 mm/día<br>k₁ = 0,0911<br>k₂ = 0,0470</td>
+<td class="mono">SM = 129,2479 mm<br>U = 0,0000 mm<br>L = 27,1802 mm</td>
+<td class="mono">P = 12,0370 mm<br>ETp = 2,6753 mm</td>
+<td class="mono">P = 0,4110 mm<br>ETp = 2,6940 mm</td>
+</tr></tbody></table></div>
+
+<h3>Hoja para llenar</h3>
+<p>Escribe la cuenta y el resultado. Copia la hoja a papel si te resulta más cómodo; la versión en papel, escaneada, puede ir en el anexo del informe.</p>
+<div class="tbl"><table>
+<thead><tr><th>Paso</th><th>Variable</th><th>17 de marzo</th><th>18 de marzo</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>R</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>2</td><td>W</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>3</td><td>X</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>4</td><td>W/(LP·FC) y E</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>5</td><td>SM′</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>6</td><td>U*</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>7</td><td>D</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>8</td><td>qr y U′</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>9</td><td>L*</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>10</td><td>qb y L′</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td>11</td><td>q y balance</td><td class="blank"></td><td class="blank"></td></tr>
+</tbody></table></div>
+<div class="note"><strong>Dos pistas sin dar el resultado.</strong> Con LP = 1, el cociente del paso 4 es W/FC. El 18 de marzo, fíjate si U* es mayor o menor que PERC antes de calcular D.</div>
+
+<h2 id="verificar">Comparar con el código</h2>
+<p>Solo cuando termines a mano, corre esto en la carpeta <code>tarea3</code>. Muestra cada flujo y estado que calcula el código para los mismos dos días y el balance.</p>
+<pre id="cmd">python codigo/09_traza_manual.py --verificar</pre>
+<button class="copy" id="cp" type="button">Copiar el comando</button>
+<p>Sin <code>--verificar</code>, el script muestra solo los datos de entrada, sin los resultados.</p>
+<div class="good"><strong>Si coincide</strong> hasta el tercer decimal: listo. Escribe en el informe que la traza manual y el código coinciden y que el balance cierra.</div>
+<div class="warn"><strong>Si no coincide:</strong> busca el primer paso donde difiere. Casi siempre es uno de los errores de abajo. Si encuentras que el código está mal, eso vale mucho: es un error del agente detectado por ti, y la guía pide documentarlo.</div>
+
+<h2 id="errores">Errores comunes</h2>
+<ol class="check">
+<li>Usar SM en vez de W en la evaporación (paso 4).</li>
+<li>Calcular qr con U en vez de U* − D (paso 8).</li>
+<li>Calcular qb con L en vez de L*, olvidando la percolación de hoy (paso 10).</li>
+<li>Olvidar el «min» de la percolación cuando U* es menor que PERC (paso 7).</li>
+<li>Calcular la potencia mal: (SM/FC)^β, no SM/FC^β. En la calculadora: primero la división, después la potencia.</li>
+<li>Empezar el día 2 con los estados iniciales del día 1 en vez de los finales.</li>
+</ol>
+
+<h2 id="informe">Qué poner en el informe</h2>
+<ul>
+<li>Una tabla como la hoja de arriba, con tus valores, junto a los del código.</li>
+<li>El balance de cada día (debe dar 0).</li>
+<li>Dos o tres frases de interpretación. Por ejemplo: ¿de qué balde sale el agua del río esos días? ¿Por qué el río no se seca el día sin lluvia? ¿Qué parámetro limitó la percolación?</li>
+<li>En la tabla proceso–ecuación–código (guía 3A.5), la línea de <code>codigo/modelos.py</code> que corresponde a cada paso.</li>
+</ul>
+</div>
+<script>
+{const b=document.getElementById('cp');b.addEventListener('click',()=>{const t=document.getElementById('cmd').textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado'},()=>{sel()})}else sel();});
+function sel(){const r=document.createRange();r.selectNodeContents(document.getElementById('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto seleccionado: cópialo'}}
+</script>
+</body>
+</html>

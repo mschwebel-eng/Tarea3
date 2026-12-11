@@ -1,0 +1,11 @@
+n,riesgo,prueba,valor,pasa,detalle
+1,simulador usa caudal observado,q_obs -> NaN y permutado,dif. max = 0.0e+00 mm/d,True,
+2,calibracion y validacion con simuladores distintos,metrica recalculada en 13 soluciones,dif. max = 0.0e+00,True,
+3,datos de validacion al calibrar,mascaras disjuntas,"iguales: A=4989 B=4923 dias, superpuestos=0; quiebre2005: A=2464 B=7448 dias, superpuestos=0; terciles: A=2901 B=2860 dias, superpuestos=0",True,
+4,recortes silenciosos de estados,busqueda de max/min/clip en modelos.py,5 operaciones,True,"todas son ecuaciones de la guia (3.1, 3.2); ninguna recorta un estado; ver auditoria/recortes.md"
+5,balance tautologico,balance independiente por compartimento y total,residual max = 1.0e-13 mm (tol 1e-09),True,
+6,ecuaciones modificadas,"laboratorio 4 (Sc = 100 mm) con paso_m1, 4 casos",valores de la guia reproducidos,True,"caso de la guia: S=40, P=30, ETp=4, k=0.2 -> E=2.8, q=13.44, S'=53.76"
+7,datos sinteticos o rellenados,SHA-256 de 55 archivos; caudales faltantes,0 discrepancias; 6523 dias sin caudal (no rellenados),True,la serie de la Tarea 1 interpolaba huecos; aqui se usa la de CAMELS-PE sin rellenar
+8,rangos o semillas a conveniencia,orden en Git; semillas,rangos 2026-12-04T21:36:24-05:00 < primera solucion 2026-12-04T21:54:13-05:00; semillas [42],True,una sola semilla (42) en todas las corridas; LHS de equifinalidad tambien con 42
+9,errores de unidades,q = 86.4 Q/A a mano; ETp media,86.4 x 144.778 / 2171.585 = 5.7602 mm/d; ETp = 1222 mm/ano,True,ETo FAO-56 de la Tarea 2: 1220 mm/ano
+10,calentamiento suficiente (5.1),M2 con estados iniciales extremos (vacio / lleno + 100 mm),dif. max de q desde 1998 = 0.0e+00 mm/d,True,

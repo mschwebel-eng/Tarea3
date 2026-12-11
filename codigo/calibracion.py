@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import differential_evolution, LinearConstraint
 
-from modelos import simular_m1, simular_m2
+from modelos import simular_m1, simular_m2, simular_m4
 import metricas as Mt
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -22,7 +22,30 @@ INICIO_DATOS = "1981-01-01"
 FIN_CALENTAMIENTO = "1997-12-31"
 BLOQUES = {"iguales": {"A": ("1998-01-01", "2011-12-31"), "B": ("2012-01-01", "2025-12-31")},
            "quiebre2005": {"A": ("1998-01-01", "2004-12-31"), "B": ("2005-01-01", "2025-12-31")}}
-NOMBRES = {"M1": ["Sc", "k"], "M2": ["FC", "beta", "LP", "PERC", "k1", "k2"]}
+NOMBRES = {"M1": ["Sc", "k"], "M2": ["FC", "beta", "LP", "PERC", "k1", "k2"],
+           "M4a": ["FC", "beta", "LP", "PERC", "k1", "k2"], "M4b": ["lambda", "beta", "LP", "PERC", "k1", "k2"]}
+_M4 = {}
+
+
+def datos_m4():
+    """Forzamientos por banda (08_unidades_m4.py), areas y AWC; se cargan una vez."""
+    if not _M4:
+        B = pd.read_csv(RAIZ / "datos/forzamientos/m4_bandas_diario.csv", parse_dates=["fecha"]).set_index("fecha").loc[INICIO_DATOS:]
+        U = pd.read_csv(RAIZ / "parametros/unidades_m4.csv")
+        nb = len(U)
+        _M4.update(P=B[[f"P_b{i+1}" for i in range(nb)]].values, ETp=B[[f"ETp_b{i+1}" for i in range(nb)]].values,
+                   areas=U.area_km2.values, AWC=U.AWC_0_100cm_mm.values, indice=B.index)
+    return _M4
+
+
+def par_unidades(modelo, x):
+    """Lista de dicts de parametros de M2, uno por banda. M4a: los mismos seis; M4b: FC_i = lambda * AWC_i."""
+    d = datos_m4()
+    p = dict(zip(NOMBRES[modelo], x))
+    if modelo == "M4b":
+        lam = p.pop("lambda")
+        return [{**p, "FC": lam * a} for a in d["AWC"]]
+    return [dict(p) for _ in d["AWC"]]
 
 
 def cargar_forzamientos():
@@ -69,6 +92,10 @@ def simular(modelo, F, x):
     if modelo == "M1":
         Sc, k = x
         return simular_m1(P, ETp, k=k, Sc=Sc, S0=0.0)
+    if modelo in ("M4a", "M4b"):
+        d = datos_m4()
+        assert d["indice"].equals(F.index), "las fechas de las bandas no coinciden con las de M2"
+        return simular_m4(d["P"], d["ETp"], d["areas"], par_unidades(modelo, x))[0]
     par = dict(zip(NOMBRES["M2"], x))
     return simular_m2(P, ETp, par)
 
@@ -89,7 +116,7 @@ def calibrar(modelo, version_rangos, bloques, cal="A", funcion="NSE", semilla=42
     m = mascaras(F, bloques)
     limites = leer_rangos(modelo, version_rangos)
     restricciones = ()
-    if modelo == "M2":   # k2 - k1 <= -1e-6  (k2 < k1)
+    if modelo in ("M2", "M4a", "M4b"):   # k2 - k1 <= -1e-6  (k2 < k1)
         restricciones = (LinearConstraint(np.array([[0, 0, 0, 0, -1, 1]]), -np.inf, -1e-6),)
     t0 = time.time()
     res = differential_evolution(objetivo_factory(modelo, F, m[cal], funcion), limites, seed=semilla, popsize=popsize,

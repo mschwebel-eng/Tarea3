@@ -1,0 +1,2 @@
+﻿V1_M2_chicama_iguales_KGE: {'FC': 84.4108, 'beta': 1.2278, 'LP': 1.0, 'PERC': 0.2101, 'k1': 0.118, 'k2': 0.0775}
+   KGE calibracion (A) = 0.598; NSE val (B) = 0.027, KGE val = 0.472; 3972 evaluaciones, 198 s, exito=True

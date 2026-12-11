@@ -4,3 +4,6 @@ scipy
 matplotlib
 rasterio
 shapely
+netCDF4
+python-pptx
+Pillow

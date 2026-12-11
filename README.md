@@ -55,6 +55,8 @@ python codigo/13_suelos.py
 python codigo/14_comparacion_modelos.py
 python codigo/12_auditoria.py              # auditoría 3B.3 (al final, revisa todas las soluciones)
 python codigo/09_traza_manual.py --verificar
+python codigo/15_informe.py                # informe HTML -> DOCX y PDF (Word; --sin-word para solo HTML)
+python codigo/16_presentacion.py           # presentación PPTX -> PDF (PowerPoint; --sin-pdf para solo PPTX)
 ```
 
 Todas las calibraciones usan evolución diferencial de SciPy con **semilla 42** (popsize 15, maxiter 100, tol 1e-4, sin pulido); la equifinalidad usa un hipercubo latino con semilla 42. Cada calibración tarda de 3 a 6 minutos (M2) y unos 30 minutos (M4a, M4b).

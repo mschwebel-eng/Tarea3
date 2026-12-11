@@ -1,0 +1,46 @@
+{
+  "id": "V1_M4a_chicama_iguales",
+  "modelo": "M4a",
+  "rangos": "chicama",
+  "bloques": "iguales",
+  "calibracion": "A",
+  "validacion": "B",
+  "funcion_objetivo": "NSE",
+  "semilla": 42,
+  "parametros": {
+    "FC": 223.04882048571997,
+    "beta": 1.8214624192505822,
+    "LP": 0.9999462626608624,
+    "PERC": 3.579446368616371,
+    "k1": 0.08975524580930316,
+    "k2": 0.04551466629428475
+  },
+  "objetivo_optimo": 0.6062123377965651,
+  "evaluaciones": 3633,
+  "iteraciones": 40,
+  "exito": true,
+  "mensaje": "Optimization terminated successfully.",
+  "segundos": 1071.4,
+  "metricas": {
+    "A": {
+      "NSE": 0.6062123377965651,
+      "KGE": 0.5248500953314026,
+      "r": 0.8132117454222202,
+      "alfa": 0.5853986184019353,
+      "beta_KGE": 0.8622201965622696,
+      "NSE_log": 0.6784107844366867,
+      "PBIAS_%": -13.777980343773033,
+      "MAE_mm_d": 0.4932126405036287
+    },
+    "B": {
+      "NSE": 0.39029878167709087,
+      "KGE": 0.5731089166667325,
+      "r": 0.6388978442372464,
+      "alfa": 0.7725464728727293,
+      "beta_KGE": 0.989698391858223,
+      "NSE_log": 0.49226010833309575,
+      "PBIAS_%": -1.0301608141776895,
+      "MAE_mm_d": 0.5123506485290837
+    }
+  }
+}

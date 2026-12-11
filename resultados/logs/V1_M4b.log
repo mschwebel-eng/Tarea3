@@ -1,0 +1,2 @@
+﻿V1_M4b_chicama_iguales: {'lambda': 1.5488, 'beta': 1.8541, 'LP': 1.0, 'PERC': 3.774, 'k1': 0.0907, 'k2': 0.0455}
+   NSE calibracion (A) = 0.606; NSE val (B) = 0.389, KGE val = 0.575; 3452 evaluaciones, 1032 s, exito=True

@@ -1,0 +1,2 @@
+﻿V1_M4a_chicama_iguales: {'FC': 223.0488, 'beta': 1.8215, 'LP': 0.9999, 'PERC': 3.5794, 'k1': 0.0898, 'k2': 0.0455}
+   NSE calibracion (A) = 0.606; NSE val (B) = 0.390, KGE val = 0.573; 3633 evaluaciones, 1071 s, exito=True

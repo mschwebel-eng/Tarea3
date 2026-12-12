@@ -34,7 +34,7 @@ def esquemas():
         a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02", fc=c, ec="k", lw=1)); a.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=9)
     def fl(a, x1, y1, x2, y2, t="", dx=0, dy=0):
         a.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="->", lw=1.2)); a.text((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, t, fontsize=8)
-    a = ax[0]; caja(a, .3, .4, .4, .25, "S\n(un balde)", "#f4eadf"); fl(a, .5, .95, .5, .66, "P", .02); fl(a, .7, .6, .9, .85, "E", .02); fl(a, .5, .39, .5, .1, "q = k(W−E)", .02)
+    a = ax[0]; caja(a, .3, .4, .4, .25, "S\n(almacenamiento\núnico)", "#f4eadf"); fl(a, .5, .95, .5, .66, "P", .02); fl(a, .7, .6, .9, .85, "E", .02); fl(a, .5, .39, .5, .1, "q = k(W−E)", .02)
     a.set_title("M1: un almacenamiento", fontsize=10)
     a = ax[1]; caja(a, .05, .62, .4, .22, "SM (suelo)\ncapacidad FC", "#f4eadf"); caja(a, .35, .32, .3, .18, "U (rápido)", "#e1eef3"); caja(a, .35, .03, .3, .18, "L (lento)", "#e1eef3")
     fl(a, .25, .99, .25, .85, "P", .02); fl(a, .45, .8, .62, .95, "E", .02); fl(a, .3, .61, .42, .51, "R + X", -.12)
@@ -235,6 +235,11 @@ H.append(tabla(fir.round(3)))
 H.append(fig("fig_12_firmas.png", "Curvas de duración y ciclo mensual en el bloque B."))
 
 e8 = sens.set_index(["factor", "cambio_%"])
+et = pd.read_csv(R("resultados/errores_por_tramo.csv"))
+pv = et.pivot(index="tramo", columns="modelo", values="PBIAS_%").reindex(["< P5", "P5–P25", "P25–P50", "P50–P75", "P75–P95", "> P95"])
+H.append("<p><b>Errores por tramo de caudal observado.</b> En B, M2 casi no tiene sesgo entre P5 y P50 (−4 a +2 %), donde el caudal simulado es casi solo descarga lenta (qb/q = 0,97–1,00). Sobreestima entre P50 y P95 (+13 a +14 %) y subestima las crecientes por encima de P95 (−28 %), que concentran el 32 % del error absoluto con el 5 % de los días. El mayor error absoluto ocurre el 16 de abril de 2017 (percentil 99,9; 24,2 frente a 3,9 mm/d) y el mayor error relativo el 12–13 de diciembre de 2020 (percentil 1,7; 0,034 frente a 1,0 mm/d). Los mínimos simulados ocurren en agosto–septiembre, cuando L baja a 0,3 mm, y los observados en septiembre–diciembre: por eso M2 sobreestima los días observados por debajo de P5 (+156 %) aunque su Q95 de la curva de duración subestima (−79 %). Interpretación (no verificada): el k₁ lineal limita los picos a unos 8 mm/d, un único almacenamiento lento con vida media de 15 días no sostiene el estiaje profundo, y al inicio de las lluvias el suelo real retiene más que SM. M1 y M2 KGE sobreestiman todo el estiaje porque no tienen, o casi vacían, el almacenamiento lento. Detalle en <code>docs/errores_por_tramo.md</code>.</p>")
+H.append("<p class='pie'><b>Tabla.</b> PBIAS (%) por tramo de percentil del caudal observado, bloque B.</p>" + tabla(pv.reset_index().rename(columns={"tramo": "Tramo"}).round(1)))
+H.append(fig("fig_17_errores_por_tramo.png", "PBIAS y MAE por tramo de percentil del caudal observado, bloque B."))
 H.append(f"""<h3>3.6 Sensibilidad (H08)</h3>
 <p>Con M2 calibrado y repitiendo el calentamiento en cada perturbación permanente: ε_P = 1,63–1,76 (1,65–1,81 en lluvias, 1,38–1,41 en la época seca) y ε_ETp = −0,49 a −0,61. −20 % de lluvia reduce el caudal medio 33 %; +20 % de ETp lo reduce 10 % y aumenta la ET real 7 %. Q95 responde sobre todo a k₂ (−50 %: +374 %; +50 %: −57 %), pero también a FC (±50 %: +59/−41 %) y a la ETp (−20 %: +52 %); PERC y k₁ casi no cambian el volumen. k₁ −50 % no es admisible (k₂ &gt; k₁). Con un mismo evento (marzo de 2023, 323 mm en 30 días), el caudal del evento pasa de 112 mm con SM₀ = 10 % de FC a 229 mm con 90 %.</p>
 """)
@@ -291,7 +296,7 @@ H.append(f"""
 <ul>
 <li>El caudal de la época seca sale del almacenamiento lento: en M2 calibrado con NSE el 86 % del caudal simulado es flujo base, y en la recesión de 2018 todo el caudal viene de L.</li>
 <li>Los parámetros se transfieren entre bloques con pérdida moderada (NSE 0,61 → 0,39), y entre años húmedos y secos con poca pérdida adicional; la predicción de sobreestimación en años secos no se cumplió.</li>
-<li>La función objetivo cambia la estructura interna del modelo más que su ajuste: con KGE el balde lento casi desaparece y la validación empeora en todas las métricas.</li>
+<li>La función objetivo cambia la estructura interna del modelo más que su ajuste: con KGE el almacenamiento lento L casi se vacía (PERC = 0,21 mm/d) y la validación empeora en todas las métricas.</li>
 <li>La complejidad de procesos ayuda en los caudales bajos (M2 frente a M1); la heterogeneidad del forzamiento y de los suelos (M4a, M4b) y el tránsito (Nash) cambian poco el ajuste diario.</li>
 <li>El caudal solo no identifica la cuenca por dentro: 161 conjuntos aceptables, con ET de 433 a 686 mm/año. La referencia independiente P − q ≈ 485 mm/año de la Tarea 2 permite descartar parte de ellos.</li>
 <li>La cuenca es muy sensible a la lluvia (ε_P ≈ 1,7) y moderadamente a la ETp (ε ≈ −0,5).</li>

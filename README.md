@@ -55,6 +55,7 @@ python codigo/13_suelos.py
 python codigo/14_comparacion_modelos.py
 python codigo/12_auditoria.py              # auditoría 3B.3 (al final, revisa todas las soluciones)
 python codigo/09_traza_manual.py --verificar
+python codigo/17_errores_por_tramo.py      # errores por tramo de percentil del caudal observado (antes del informe)
 python codigo/15_informe.py                # informe HTML -> DOCX y PDF (Word; --sin-word para solo HTML)
 python codigo/16_presentacion.py           # presentación PPTX -> PDF (PowerPoint; --sin-pdf para solo PPTX)
 ```

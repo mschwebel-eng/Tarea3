@@ -151,12 +151,15 @@ for k, (c, e) in enumerate([("10⁻¹³ mm", "residual máximo del balance por c
                              ("10 / 10", "pruebas de auditoría de 3B.3 con todas las soluciones calibradas"),
                              ("2 días", "traza manual de HBV (17 y 18 mar 2003), estado por estado, comparada con el código")]):
     tarjeta(sl, 0.6 + (k % 2) * 6.15, 1.6 + (k // 2) * 2.2, 5.9, 1.95, c, e)
-texto(sl, 0.6, 6.1, W - 1.2, 0.8, "Errores del agente detectados: caudales interpolados de la Tarea 1 (391 frente a 349 mm/año) y conversión de fin de línea que cambiaba las sumas SHA-256.", size=14, color=PIZARRA)
+texto(sl, 0.6, 5.95, W - 1.2, 0.9, ["Los modelos cierran el balance exactamente. Los datos lo cierran en el largo plazo (P − q = 485 mm/año ≈ ET real), "
+                                     "pero no en abril de 2017: el río llevó 538 mm con solo 120 mm de precipitación (PISCOp)."], size=14, color=OSCURO)
 pie(sl, "codigo/balance.py, pruebas_fisicas.py, 09_traza_manual.py, 12_auditoria.py · auditoria/errores_agente.md")
 notas(sl, "40 s. «El balance de masa no lo calcula el modelo: lo recalculo desde las series guardadas, para cada almacenamiento y para el total: "
           "cambio de almacenamiento menos entradas más salidas. El residual máximo es del orden de 10 a la menos 13 mm, error de redondeo. "
           "En la traza manual del 17 de marzo de 2003: recarga 5,07 mm, evapotranspiración real 1,73 mm, percolación 4,11 mm (limitada por PERC) "
-          "y flujo base 1,47 mm; coinciden con el código.»")
+          "y flujo base 1,47 mm; coinciden con el código. Distingo dos preguntas: el modelo conserva la masa siempre; los datos observados "
+          "cierran el balance en el largo plazo, pero en el Niño costero de 2017 el caudal de abril supera 4,5 veces la precipitación de PISCOp. "
+          "Eso indica que la lluvia del producto en malla subestima el evento o que la curva de descarga sobreestima el caudal en la creciente.»")
 
 # 5 calibracion
 sl = prs.slides.add_slide(VACIA); titulo(sl, "Calibración y validación de M2", "Evolución diferencial (SciPy) · semilla 42 · popsize 15 · maxiter 100 · tol 10⁻⁴ · restricción k₂ < k₁ · objetivo NSE (KGE en H06)")
@@ -167,10 +170,11 @@ for i, n in [("V1_M2_chicama_iguales", "V1 · 1998–2011 → 2012–2025"), ("V
     s = S[i]; c, v = s["calibracion"], s["validacion"]
     filas.append([n, c, coma(m(i, c)), coma(m(i, v)), coma(m(i, v, "KGE")), coma(m(i, v, "PBIAS_%"), 1) + " %"])
 tabla(sl, filas, 0.6, 1.65, W - 1.2, [4.1, 1.4, 1.6, 1.6, 1.6, 1.83], 15)
-lista(sl, 0.6, 4.95, W - 1.2, 1.9, [
+lista(sl, 0.6, 4.75, W - 1.2, 2.3, [
+    "Métricas: NSE = 1 − Σ(q_sim − q_obs)² / Σ(q_obs − q_media)²;  KGE = 1 − √[(r − 1)² + (α − 1)² + (β_KGE − 1)²], con r correlación, α razón de desviaciones y β_KGE razón de medias.",
     "Los parámetros se transfieren entre bloques con pérdida moderada: NSE 0,61 en calibración y 0,39 en validación (V1).",
     "H05 no se cumplió: calibrar en años húmedos no sobreestima el caudal de los años secos (V3, PBIAS −10 %).",
-    f"H06: con KGE, FC baja de 211 a 84 mm y PERC de 4,1 a 0,2 mm/d; casi no hay percolación a L y la validación empeora."], size=14)
+    f"H06: con KGE, FC baja de 211 a 84 mm y PERC de 4,1 a 0,2 mm/d; casi no hay percolación a L y la validación empeora."], size=13)
 pie(sl, "parametros/soluciones/*.json · codigo/02_calibrar.py, 04_comparar_nse_kge.py")
 notas(sl, "70 s. «Calibro con evolución diferencial de SciPy, con semilla 42, población 15, máximo 100 generaciones y tolerancia 10 a la menos 4; "
           "k2 menor que k1 es una restricción lineal del optimizador. V1 calibra en 1998–2011 y valida en 2012–2025; V2 al revés. "
@@ -194,13 +198,15 @@ lateral("Recesión 2018: el estiaje lo sostiene el almacenamiento lento L", "M2 
 lateral("Crecientes: la respuesta depende de la humedad antecedente", "M2 · Niño costero feb–abr 2017", "fig_13_M2_creciente.png",
         [("R = P(SM/FC)^β", "SM/FC sube de 0,57 a 0,9: aumentan la recarga y el exceso por saturación X"),
          ("112 → 229 mm", "caudal de un mismo evento con SM₀ = 10 % y 90 % de FC"),
-         ("24,2 vs 3,9 mm/d", f"16 abr 2017: las crecientes > P95 quedan subestimadas ({coma(et.loc[('M2', '> P95'), 'PBIAS_%'], 0)} %)")],
+         ("abr 2017: q 538 mm", f"con 120 mm de precipitación; pico 24,2 vs 3,9 mm/d; crecientes > P95: {coma(et.loc[('M2', '> P95'), 'PBIAS_%'], 0)} %")],
         "codigo/11_almacenamientos.py, 06_sensibilidad.py, 17_errores_por_tramo.py",
         "60 s. «Los máximos se forman así: cuando el suelo se humedece, la fracción de la precipitación que pasa a recarga crece con SM/FC a la β; "
         "si el suelo supera FC, el exceso por saturación pasa directo a U, y U descarga el flujo rápido con k1. Por eso la humedad antecedente "
         "controla la respuesta: el mismo evento de marzo de 2023 produce 112 mm de caudal con el suelo al 10 % y 229 mm al 90 %. "
         "El modelo subestima los picos extremos: el 16 de abril de 2017 se observaron 24,2 mm/d y M2 simuló 3,9. Con k1 = 0,091 por día, "
-        "aun con U cerca de 50 mm el caudal no supera unos 8 mm/d: es un límite de la descarga lineal calibrada con NSE.»")
+        "aun con U cerca de 50 mm el caudal no supera unos 8 mm/d: es un límite de la descarga lineal calibrada con NSE. "
+        "Pero hay algo más importante: en abril de 2017 el río llevó 538 mm y la precipitación de PISCOp fue de 120 mm. "
+        "Un modelo que conserva la masa no puede producir más caudal que la lluvia que recibe; el error de ese mes está sobre todo en los datos de entrada.»")
 
 # 8 suelos
 lateral("Suelos: FC controla el volumen de escorrentía; PERC su reparto", "Actividad 4 · suelo somero (FC 128 mm) frente a profundo (419 mm), λ = 1,52", "fig_15_actividad4.png",
